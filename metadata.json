@@ -1,0 +1,6 @@
+{
+  "name": "Breslau to Montréal Road Trip Dossier",
+  "description": "Interactive Google Maps route planner, fuel & cost split simulator, 2004 Honda Accord prep log, G2 compliance guide, and group-chat brief builder for the January 4–8, 2027 road trip.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
