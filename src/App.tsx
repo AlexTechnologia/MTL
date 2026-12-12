@@ -20,7 +20,6 @@ const NAV_ITEMS: Array<{ id: TabId; label: string }> = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('route');
-  const [quotaExceeded, setQuotaExceeded] = useState(false);
 
   const [selectedWindowId, setSelectedWindowId] = useState<
     'outbound' | 'return-morning' | 'return-evening'
@@ -42,12 +41,6 @@ export default function App() {
       return {};
     }
   });
-
-  useEffect(() => {
-    const onQuotaExceeded = () => setQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
-    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
-  }, []);
 
   useEffect(() => {
     try {
@@ -97,24 +90,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Mandatory Demo Key Quota Banner (Case A — sticky top, non-intrusive) */}
-      {quotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
-          <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
-          </span>
-        </div>
-      )}
-
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">

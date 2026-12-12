@@ -48,6 +48,32 @@ export const TRIP_ADDRESSES = {
   cornwallLabel: 'Cornwall, ON — Exit 789 (Brookdale Ave)',
 };
 
+export const TRIP_COORDS = {
+  origin: { lat: 43.4924, lng: -80.3983 },
+  cornwall: { lat: 45.0476, lng: -74.7698 },
+  morrisburg: { lat: 44.8977, lng: -75.183 },
+  destination: { lat: 45.5104, lng: -73.5763 },
+};
+
+// Highway ON-401 E -> Autoroute 20 E fallback geometry if public OSRM server is temporarily busy
+export const FALLBACK_CORRIDOR_POINTS: Array<[number, number]> = [
+  [43.4924, -80.3983], // Breslau
+  [43.4516, -80.1292], // Campbellville / 401
+  [43.5245, -79.8736], // Milton / 401
+  [43.7289, -79.4521], // North York / 401
+  [43.8561, -79.0204], // Ajax / 401
+  [43.9682, -78.1677], // Cobourg / 401
+  [44.1879, -77.3832], // Belleville / 401
+  [44.2654, -76.5061], // Kingston / 401
+  [44.6021, -75.6894], // Brockville / 401
+  [44.8977, -75.183],  // Morrisburg / 401
+  [45.0476, -74.7698], // Cornwall Exit 789
+  [45.2134, -74.3532], // Rivière-Beaudette / QC border (A-20)
+  [45.3941, -74.0273], // Vaudreuil-Dorion / A-20
+  [45.4519, -73.7498], // Dorval / A-20
+  [45.5104, -73.5763], // 3600 Avenue du Parc, Montréal
+];
+
 export const TRIP_OVERVIEW = {
   datesLabel: 'Mon, Jan 4 – Fri, Jan 8, 2027',
   nightsDays: '4 nights · 5 days',
